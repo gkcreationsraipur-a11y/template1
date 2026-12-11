@@ -26,7 +26,7 @@ const INVITATION_DETAILS = {
   story_paragraph: "Surrounded by nature's beauty and the blessings of our beloved elders, we begin a new chapter of love, laughter, and lifelong companionship in Naya Raipur.",
 
   // Event 1
-  event1_date: "23 January 2027",
+  event1_date: "22 January 2027",
   event1_title: "Mehendi & Ratjaga Milad",
   event1_time_place: "05:30 PM Onwards • Lakeside Lawns",
   event1_description: "An evening of henna artistry, soulful folk melodies, family dance performances, and festive culinary delights under the stars.",
@@ -57,7 +57,7 @@ const INVITATION_DETAILS = {
   // Footer & WhatsApp RSVP Number (with country code, e.g. 91...)
   footer_family_signoff: "With Love, Ali & Rizvi Families",
   footer_helpline: "For hospitality assistance: +91 78690 03383",
-  rsvp_whatsapp_number: "9178690003383",
+  rsvp_whatsapp_number: "917869003383",
 
   // 4 Separate Photo Filenames (Keep all 4 photos in the same folder)
   main_couple_photo: "couple.jpg",
