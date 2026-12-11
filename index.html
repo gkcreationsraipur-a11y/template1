@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amjad & Gousia — Royal Wedding Invitation | GK Creations</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel, Playfair Display, Poppins & Great Vibes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Custom Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: {
+              crimson: '#1D4635',    /* Lush Emerald Garden Green */
+              maroon: '#2A5945',     /* Soft Botanical Sage */
+              deep: '#11291F',       /* Deep Forest Velvet */
+              gold: '#E5A93C',       /* Marigold & Champagne Gold */
+              goldLight: '#FCE8D5',  /* Soft Rose Blush Cream */
+              goldDark: '#C4841D',   /* Warm Amber Gold */
+              cream: '#FFF9F5',      /* Ivory Petal White */
+              ivory: '#FDF2EC',      /* Blush Silk */
+            }
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            playfair: ['Playfair Display', 'serif'],
+            script: ['Great Vibes', 'cursive'],
+            poppins: ['Poppins', 'sans-serif'],
+          },
+          animation: {
+            'spin-slow': 'spin 45s linear infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-gold': 'pulseGold 2.5s infinite',
+            'petal-fall': 'petalFall 12s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            },
+            pulseGold: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(229, 169, 60, 0.5)' },
+              '50%': { boxShadow: '0 0 0 12px rgba(229, 169, 60, 0)' },
+            },
+            petalFall: {
+              '0%': { transform: 'translateY(-10vh) rotate(0deg) translateX(0px)', opacity: '0' },
+              '15%': { opacity: '0.85' },
+              '85%': { opacity: '0.75' },
+              '100%': { transform: 'translateY(105vh) rotate(360deg) translateX(35px)', opacity: '0' }
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FCE8D5 0%, #F3B95F 45%, #FFF5EB 60%, #D99226 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .royal-card-border {
+      border: 1px solid rgba(252, 232, 213, 0.35);
+      box-shadow: 0 14px 38px -10px rgba(10, 28, 20, 0.72), inset 0 0 0 1px rgba(244, 184, 193, 0.14);
+    }
+
+    /* Royal Velvet Curtain Opening Animation */
+    .curtain-panel {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      z-index: 65;
+      background: repeating-linear-gradient(
+        90deg,
+        #11291F 0px,
+        #1D4635 18px,
+        #0B1C15 36px,
+        #22523E 54px
+      );
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.85);
+      transition: transform 1.45s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .curtain-left {
+      left: 0;
+      border-right: 3px solid #E5A93C;
+    }
+    .curtain-right {
+      right: 0;
+      border-left: 3px solid #E5A93C;
+    }
+    .curtains-open .curtain-left {
+      transform: translateX(-102%);
+    }
+    .curtains-open .curtain-right {
+      transform: translateX(102%);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #11291F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E5A93C;
+      border-radius: 9999px;
+    }
+
+    .ornate-portrait-frame {
+      position: relative;
+      padding: 10px;
+      background: linear-gradient(135deg, #F8C8D4 0%, #E5A93C 35%, #2A5945 65%, #FCE8D5 100%);
+      box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.75), 0 0 32px rgba(248, 200, 212, 0.25);
+    }
+    .ornate-portrait-inner {
+      border: 2px solid rgba(17, 41, 31, 0.85);
+      overflow: hidden;
+      background: #11291F;
+    }
+
+    .floral-petal {
+      position: fixed;
+      top: -40px;
+      pointer-events: none;
+      z-index: 30;
+      animation: petalFall linear infinite;
+    }
+
+    @keyframes eqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .eq-playing span:nth-child(1) { animation: eqBar 0.7s ease-in-out infinite; }
+    .eq-playing span:nth-child(2) { animation: eqBar 0.5s ease-in-out infinite 0.15s; }
+    .eq-playing span:nth-child(3) { animation: eqBar 0.8s ease-in-out infinite 0.3s; }
+  </style>
+</head>
+<body class="bg-royal-deep text-royal-cream font-poppins antialiased selection:bg-royal-gold selection:text-royal-deep overflow-x-hidden">
+
+  <!-- Falling Rose & Marigold Petals Layer -->
+  <div id="falling-petals-container" aria-hidden="true"></div>
+
+  <!-- ===================================================================== -->
+  <!-- ROYAL VELVET CURTAINS & WELCOME SEAL OVERLAY                          -->
+  <!-- ===================================================================== -->
+  <div id="curtain-wrapper" class="fixed inset-0 z-[65] pointer-events-auto">
+    <div class="curtain-panel curtain-left"></div>
+    <div class="curtain-panel curtain-right"></div>
+
+    <div
+      id="welcome-envelope"
+      class="relative z-[70] h-full flex items-center justify-center p-4 transition-opacity duration-500"
+    >
+      <div class="relative max-w-md w-full rounded-t-[130px] rounded-b-3xl bg-royal-deep/95 p-8 sm:p-10 text-center royal-card-border shadow-2xl overflow-hidden backdrop-blur-md">
+        <svg class="w-48 h-12 mx-auto mb-1 text-pink-300/80" viewBox="0 0 240 60" fill="none" aria-hidden="true">
+          <path d="M20 45 Q120 5 220 45" stroke="#E5A93C" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <circle cx="120" cy="22" r="9" fill="#F48FB1"/>
+          <circle cx="120" cy="22" r="4" fill="#FCE8D5"/>
+          <circle cx="85" cy="27" r="7" fill="#F8BBD0"/>
+          <circle cx="155" cy="27" r="7" fill="#F8BBD0"/>
+          <circle cx="55" cy="35" r="5.5" fill="#E5A93C"/>
+          <circle cx="185" cy="35" r="5.5" fill="#E5A93C"/>
+        </svg>
+
+        <div class="mb-3 animate-float">
+          <span data-field="bismillah_number" class="text-royal-gold text-3xl font-playfair" aria-hidden="true">786/92</span>
+          <p data-field="bismillah_text" class="text-[10px] uppercase tracking-[0.28em] text-royal-goldLight/85 mt-1">
+            || In The Name of Allah ||
+          </p>
+        </div>
+
+        <h2 class="font-cinzel text-3xl sm:text-4xl font-bold gold-gradient-text mt-2">
+          <span data-field="groom_short_name">Amjad</span>
+          <span class="font-script text-2xl sm:text-3xl text-pink-200">&amp;</span>
+          <span data-field="bride_short_name">Gousia</span>
+        </h2>
+        <p class="text-xs text-royal-cream/85 mt-2 mb-6">
+          <span data-field="wedding_date_display">SATURDAY, 23 JANUARY 2027</span> • <span data-field="venue_short_line">Mayfair Lake Resort, Naya Raipur</span>
+        </p>
+
+        <div class="space-y-3">
+          <button
+            onclick="enterInvitation(true)"
+            class="w-full py-3.5 px-6 rounded-full font-cinzel text-xs sm:text-sm font-bold uppercase tracking-wider bg-gradient-to-r from-royal-gold via-royal-goldLight to-royal-gold text-royal-deep shadow-xl hover:scale-[1.02] transition cursor-pointer"
+          >
+            🌸 Open Wedding Invitation
+          </button>
+          <button
+            onclick="enterInvitation(false)"
+            class="w-full py-2.5 px-6 rounded-full text-xs text-royal-goldLight/85 border border-royal-gold/35 hover:bg-royal-gold/10 transition cursor-pointer"
+          >
+            Open Silently
+          </button>
+        </div>
+
+        <p class="mt-6 text-[10px] uppercase tracking-widest text-royal-gold/80">
+          Interactive Royal Invite by GK Creations Raipur
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- HIDDEN BACKGROUND AUDIO + COMPACT MUSIC TOGGLE PILL                   -->
+  <!-- ===================================================================== -->
+  <audio id="bg-wedding-audio" src="song.mp3" loop preload="auto"></audio>
+
+  <div class="fixed bottom-4 right-4 z-40 flex items-center gap-2">
+    <label
+      title="Load custom MP3 song from device"
+      class="px-3 py-2.5 rounded-full bg-royal-deep/90 border border-royal-gold/60 text-royal-goldLight text-[11px] font-medium shadow-xl backdrop-blur-md hover:bg-royal-gold hover:text-royal-deep transition cursor-pointer"
+    >
+      <span>🎵 Load MP3</span>
+      <input type="file" accept="audio/*" onchange="handleLocalSongUpload(event)" class="hidden" />
+    </label>
+
+    <button
+      id="music-toggle-btn"
+      onclick="toggleBackgroundMusic()"
+      aria-label="Toggle Background Wedding Music"
+      class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-royal-deep/90 border border-royal-gold/70 text-royal-goldLight text-xs font-medium shadow-xl backdrop-blur-md hover:bg-royal-gold hover:text-royal-deep transition cursor-pointer"
+    >
+      <span id="music-icon-wave" class="flex items-end gap-0.5 h-3.5 w-3.5">
+        <span class="w-0.5 h-1.5 bg-current rounded-full transition-all"></span>
+        <span class="w-0.5 h-3 bg-current rounded-full transition-all"></span>
+        <span class="w-0.5 h-2 bg-current rounded-full transition-all"></span>
+      </span>
+      <span id="music-toggle-label">Music Off</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- HERO BANNER SECTION                                                   -->
+  <!-- ===================================================================== -->
+  <main class="relative">
+    <section class="relative min-h-[90vh] flex flex-col items-center justify-center px-4 py-12 text-center overflow-hidden bg-gradient-to-b from-royal-crimson via-royal-maroon to-royal-deep">
+
+      <!-- Rotating Ornamental Floral Mandala Watermark -->
+      <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-20">
+        <svg class="w-[560px] h-[560px] sm:w-[780px] sm:h-[780px] text-pink-200 animate-spin-slow" viewBox="0 0 200 200" fill="none" stroke="currentColor">
+          <circle cx="100" cy="100" r="92" stroke-width="0.6" stroke-dasharray="3 3" />
+          <circle cx="100" cy="100" r="78" stroke-width="0.8" stroke="#E5A93C" />
+          <circle cx="100" cy="100" r="62" stroke-width="0.5" stroke-dasharray="2 2" />
+          <circle cx="100" cy="100" r="44" stroke-width="0.8" stroke="#E5A93C" />
+          <g stroke-width="0.7">
+            <path d="M100 6 C115 32, 115 54, 100 70 C85 54, 85 32, 100 6 Z" fill="rgba(244, 143, 177, 0.14)" />
+            <path d="M100 194 C115 168, 115 146, 100 130 C85 146, 85 168, 100 194 Z" fill="rgba(244, 143, 177, 0.14)" />
+            <path d="M6 100 C32 85, 54 85, 70 100 C54 115, 32 115, 6 100 Z" fill="rgba(244, 143, 177, 0.14)" />
+            <path d="M194 100 C168 85, 146 85, 130 100 C146 115, 168 115, 194 100 Z" fill="rgba(244, 143, 177, 0.14)" />
+            <path d="M32 32 C58 42, 74 58, 80 80 C58 74, 42 58, 32 32 Z" fill="rgba(229, 169, 60, 0.14)" />
+            <path d="M168 168 C142 158, 126 142, 120 120 C142 126, 158 142, 168 168 Z" fill="rgba(229, 169, 60, 0.14)" />
+            <path d="M168 32 C158 58, 142 74, 120 80 C126 58, 142 42, 168 32 Z" fill="rgba(229, 169, 60, 0.14)" />
+            <path d="M32 168 C42 142, 58 126, 80 120 C74 142, 58 158, 32 168 Z" fill="rgba(229, 169, 60, 0.14)" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Lush Corner Rose & Leaf Bouquets -->
+      <div class="pointer-events-none absolute top-2 left-2 w-28 h-28 sm:w-40 sm:h-40 opacity-90">
+        <svg viewBox="0 0 140 140" fill="none">
+          <path d="M10 120 C15 65, 55 20, 125 12" stroke="#81C784" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="42" cy="48" rx="14" ry="7" transform="rotate(-38 42 48)" fill="#4CAF50" fill-opacity="0.65"/>
+          <ellipse cx="75" cy="26" rx="14" ry="7" transform="rotate(-15 75 26)" fill="#66BB6A" fill-opacity="0.65"/>
+          <circle cx="32" cy="34" r="14" fill="#F48FB1"/>
+          <circle cx="32" cy="34" r="8" fill="#F8BBD0"/>
+          <circle cx="58" cy="20" r="10" fill="#E5A93C"/>
+        </svg>
+      </div>
+      <div class="pointer-events-none absolute top-2 right-2 w-28 h-28 sm:w-40 sm:h-40 opacity-90 scale-x-[-1]">
+        <svg viewBox="0 0 140 140" fill="none">
+          <path d="M10 120 C15 65, 55 20, 125 12" stroke="#81C784" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="42" cy="48" rx="14" ry="7" transform="rotate(-38 42 48)" fill="#4CAF50" fill-opacity="0.65"/>
+          <ellipse cx="75" cy="26" rx="14" ry="7" transform="rotate(-15 75 26)" fill="#66BB6A" fill-opacity="0.65"/>
+          <circle cx="32" cy="34" r="14" fill="#F48FB1"/>
+          <circle cx="32" cy="34" r="8" fill="#F8BBD0"/>
+          <circle cx="58" cy="20" r="10" fill="#E5A93C"/>
+        </svg>
+      </div>
+
+      <!-- Main Hero Card Container -->
+      <div class="relative z-10 max-w-2xl mx-auto w-full px-5 py-10 sm:px-10 sm:py-12 rounded-t-[140px] rounded-b-3xl bg-royal-deep/65 backdrop-blur-md royal-card-border">
+
+        <div class="flex items-center justify-center gap-2 mb-2" aria-hidden="true">
+          <span class="text-pink-300 text-lg">🌸</span>
+          <span class="text-amber-300 text-sm">✿</span>
+          <span class="text-pink-200 text-xl">🌺</span>
+          <span class="text-amber-300 text-sm">✿</span>
+          <span class="text-pink-300 text-lg">🌸</span>
+        </div>
+
+        <div class="mb-3 animate-float">
+          <span data-field="bismillah_number" class="inline-block text-royal-gold text-2xl sm:text-3xl font-playfair" aria-hidden="true">786/92</span>
+          <p data-field="bismillah_text" class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-royal-goldLight/90 mt-1">
+            || In The Name of Allah ||
+          </p>
+        </div>
+
+        <p class="text-xs sm:text-sm text-royal-cream/90 max-w-md mx-auto leading-relaxed font-light">
+          With the heavenly blessings of <span data-field="groom_parents" class="text-royal-goldLight font-medium">Mrs and Mr Ahsan Ali</span>
+          and <span data-field="bride_parents" class="text-royal-goldLight font-medium">Mrs &amp; Mr Ahmed Rizvi</span>,
+          we joyfully invite you to celebrate the garden union of
+        </p>
+
+        <div class="flex items-center justify-center gap-3 my-4">
+          <span class="h-[1px] w-14 sm:w-20 bg-gradient-to-r from-transparent to-pink-300"></span>
+          <span class="text-pink-300 text-base" aria-hidden="true">❀</span>
+          <span class="h-[1px] w-14 sm:w-20 bg-gradient-to-l from-transparent to-pink-300"></span>
+        </div>
+
+        <h1 id="hero-groom-name" data-field="groom_short_name" class="font-cinzel text-4xl sm:text-6xl font-bold tracking-wide gold-gradient-text leading-tight">
+          Amjad
+        </h1>
+        <p class="font-script text-3xl sm:text-4xl text-pink-200 my-0.5">
+          &amp;
+        </p>
+        <h1 id="hero-bride-name" data-field="bride_short_name" class="font-cinzel text-4xl sm:text-6xl font-bold tracking-wide gold-gradient-text leading-tight">
+          Gousia
+        </h1>
+
+        <p data-field="tagline" class="mt-2.5 text-[11px] uppercase tracking-[0.25em] text-royal-gold/85">
+          || Two Worlds, One Soul ||
+        </p>
+
+        <!-- Wedding Date Badge -->
+        <div class="mt-6 inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-4 px-6 py-3 rounded-2xl bg-royal-crimson/75 border border-pink-200/35 shadow-inner">
+          <span data-field="wedding_date_display" class="font-cinzel text-sm sm:text-base font-semibold tracking-widest text-royal-goldLight">
+            SATURDAY, 23 JANUARY 2027
+          </span>
+          <span class="hidden sm:inline text-pink-300">❀</span>
+          <span data-field="venue_short_line" class="text-xs sm:text-sm text-royal-cream/90">
+            Mayfair Lake Resort, Naya Raipur
+          </span>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <button
+            onclick="openRsvpModal()"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-full font-cinzel text-sm font-semibold tracking-wider uppercase bg-gradient-to-r from-royal-gold via-royal-goldLight to-royal-gold text-royal-deep shadow-lg hover:scale-[1.02] active:scale-[0.98] transition animate-pulse-gold cursor-pointer"
+          >
+            Confirm RSVP
+          </button>
+          <a
+            href="#events"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-full font-cinzel text-sm font-semibold tracking-wider uppercase border border-pink-200/60 text-royal-goldLight hover:bg-pink-200/15 transition"
+          >
+            View Itinerary
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FEATURED FLORAL COUPLE PORTRAIT & STORY SECTION                       -->
+    <!-- ===================================================================== -->
+    <section id="couple-portrait" class="relative py-16 sm:py-20 px-4 bg-gradient-to-b from-royal-deep via-royal-maroon/55 to-royal-deep border-t border-pink-200/25">
+      <div class="max-w-4xl mx-auto reveal">
+        <div class="text-center mb-10">
+          <p class="text-xs uppercase tracking-[0.28em] text-pink-300 mb-2">
+            🌸 Two Hearts, One Blossoming Soul 🌸
+          </p>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-bold gold-gradient-text">
+            The Bride &amp; Groom
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-6 flex flex-col items-center">
+            <div class="ornate-portrait-frame rounded-t-[160px] rounded-b-3xl w-full max-w-[340px] relative">
+              <svg class="w-44 h-12 mx-auto -mt-6 mb-1 relative z-20 drop-shadow-md" viewBox="0 0 200 55" fill="none" aria-hidden="true">
+                <path d="M25 42 Q100 8 175 42" stroke="#81C784" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="100" cy="22" r="11" fill="#F48FB1"/>
+                <circle cx="100" cy="22" r="5" fill="#FCE8D5"/>
+                <circle cx="70" cy="27" r="8.5" fill="#F8BBD0"/>
+                <circle cx="130" cy="27" r="8.5" fill="#F8BBD0"/>
+                <circle cx="44" cy="35" r="7" fill="#E5A93C"/>
+                <circle cx="156" cy="35" r="7" fill="#E5A93C"/>
+              </svg>
+
+              <div class="ornate-portrait-inner rounded-t-[150px] rounded-b-2xl aspect-[3/4] relative group">
+                <img
+                  id="main-couple-img"
+                  src="couple.jpg"
+                  alt="Amjad and Gousia Couple Portrait in Lush Garden"
+                  onerror="this.onerror=null; this.src='https://images.pexels.com/photos/2253870/pexels-photo-2253870.jpeg?auto=compress&cs=tinysrgb&w=900';"
+                  class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-700"
+                />
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-royal-deep/95 via-royal-deep/45 to-transparent p-5 text-center">
+                  <p id="portrait-caption-names" class="font-script text-3xl text-royal-goldLight">
+                    Amjad &amp; Gousia
+                  </p>
+                  <p data-field="couple_hashtag" class="text-[10px] uppercase tracking-[0.25em] text-pink-200/90 mt-0.5">
+                    #AmjadKiGousia • Naya Raipur
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <label class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium bg-royal-crimson/85 border border-pink-200/50 text-royal-goldLight hover:bg-pink-200/20 transition shadow-md cursor-pointer">
+              <span>📷 Tap to Apply Your Couple Photo</span>
+              <input type="file" accept="image/*" onchange="handleMainPhotoUpload(event)" class="hidden" />
+            </label>
+          </div>
+
+          <div class="md:col-span-6 space-y-5 text-center md:text-left">
+            <p data-field="story_quote" class="font-playfair italic text-xl sm:text-2xl text-royal-goldLight leading-relaxed">
+              “Like flowers blooming in morning sunlight, two hearts met and found their eternal garden.”
+            </p>
+            <p data-field="story_paragraph" class="text-xs sm:text-sm text-royal-cream/90 leading-relaxed">
+              Surrounded by nature's beauty and the blessings of our beloved elders, we begin a new chapter of love, laughter, and lifelong companionship in Naya Raipur.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
+              <div class="p-4 rounded-2xl bg-royal-crimson/65 royal-card-border">
+                <span class="text-[10px] uppercase tracking-widest text-pink-300">✿ The Groom</span>
+                <h3 id="card-groom-name" data-field="groom_full_name" class="font-cinzel text-lg font-bold text-royal-goldLight mt-0.5">
+                  Amjad Ali
+                </h3>
+                <p class="text-xs text-royal-cream/80 mt-1">
+                  Son of <span data-field="groom_parents">Mrs and Mr Ahsan Ali</span>
+                </p>
+              </div>
+              <div class="p-4 rounded-2xl bg-royal-crimson/65 royal-card-border">
+                <span class="text-[10px] uppercase tracking-widest text-pink-300">✿ The Bride</span>
+                <h3 id="card-bride-name" data-field="bride_full_name" class="font-cinzel text-lg font-bold text-royal-goldLight mt-0.5">
+                  Gousia Kehkasha
+                </h3>
+                <p class="text-xs text-royal-cream/80 mt-1">
+                  Daughter of <span data-field="bride_parents">Mrs and Mr Ahmed Rizvi</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- MOMENTS & GALLERY (ALL FRAMES DEFAULT TO COUPLE.JPG)                  -->
+    <!-- ===================================================================== -->
+    <section id="gallery" class="py-14 sm:py-18 px-4 bg-royal-deep border-t border-pink-200/20">
+      <div class="max-w-5xl mx-auto reveal">
+        <div class="text-center mb-10">
+          <p class="text-xs uppercase tracking-[0.28em] text-pink-300 mb-2">
+            ✿ Cherished Garden Glimpses ✿
+          </p>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-bold gold-gradient-text">
+            Moments &amp; Gallery
+          </h2>
+          <p class="text-xs sm:text-sm text-royal-cream/80 mt-2">
+            Tap any polaroid frame to view full size
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <figure
+            onclick="openLightbox(0)"
+            class="group cursor-pointer rounded-3xl p-3 bg-gradient-to-b from-royal-crimson/85 to-royal-maroon/90 royal-card-border hover:-translate-y-1.5 sm:-rotate-1 hover:rotate-0 transition duration-300"
+          >
+            <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-royal-deep relative">
+              <img
+                id="gallery-img-0"
+                src="gallery1.jpg"
+                alt="Garden Walk Togetherness"
+                onerror="this.onerror=null; this.src='https://images.pexels.com/photos/2253870/pexels-photo-2253870.jpeg?auto=compress&cs=tinysrgb&w=800';"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
+              />
+              <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-royal-deep/75 border border-pink-200/50 text-royal-goldLight flex items-center justify-center text-xs opacity-90 group-hover:bg-royal-gold group-hover:text-royal-deep transition">
+                ⤢
+              </span>
+            </div>
+            <figcaption class="pt-3 pb-1 text-center">
+              <p class="font-cinzel text-sm font-semibold text-royal-goldLight">Garden Walk</p>
+              <p class="text-[11px] text-pink-200/80">Golden Sunlight &amp; Smiles</p>
+            </figcaption>
+          </figure>
+
+          <figure
+            onclick="openLightbox(1)"
+            class="group cursor-pointer rounded-3xl p-3 bg-gradient-to-b from-royal-crimson/85 to-royal-maroon/90 royal-card-border hover:-translate-y-1.5 transition duration-300"
+          >
+            <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-royal-deep relative">
+              <img
+                id="gallery-img-1"
+                src="gallery2.jpg"
+                alt="Blooming Floral Couple Moment"
+                onerror="this.onerror=null; this.src='https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=800';"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
+              />
+              <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-royal-deep/75 border border-pink-200/50 text-royal-goldLight flex items-center justify-center text-xs opacity-90 group-hover:bg-royal-gold group-hover:text-royal-deep transition">
+                ⤢
+              </span>
+            </div>
+            <figcaption class="pt-3 pb-1 text-center">
+              <p class="font-cinzel text-sm font-semibold text-royal-goldLight">Blooming Love</p>
+              <p class="text-[11px] text-pink-200/80">Surrounded by Nature</p>
+            </figcaption>
+          </figure>
+
+          <figure
+            onclick="openLightbox(2)"
+            class="group cursor-pointer rounded-3xl p-3 bg-gradient-to-b from-royal-crimson/85 to-royal-maroon/90 royal-card-border hover:-translate-y-1.5 sm:rotate-1 hover:rotate-0 transition duration-300"
+          >
+            <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-royal-deep relative">
+              <img
+                id="gallery-img-2"
+                src="gallery3.jpg"
+                alt="Floral Wedding Celebration"
+                onerror="this.onerror=null; this.src='https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg?auto=compress&cs=tinysrgb&w=800';"
+                class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
+              />
+              <span class="absolute top-3 right-3 w-8 h-8 rounded-full bg-royal-deep/75 border border-pink-200/50 text-royal-goldLight flex items-center justify-center text-xs opacity-90 group-hover:bg-royal-gold group-hover:text-royal-deep transition">
+                ⤢
+              </span>
+            </div>
+            <figcaption class="pt-3 pb-1 text-center">
+              <p class="font-cinzel text-sm font-semibold text-royal-goldLight">Floral Blessings</p>
+              <p class="text-[11px] text-pink-200/80">Together Forever</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- LIVE COUNTDOWN SECTION                                                -->
+    <!-- ===================================================================== -->
+    <section class="relative py-14 px-4 bg-royal-deep border-y border-royal-gold/20">
+      <div class="max-w-3xl mx-auto text-center reveal">
+        <p class="text-xs uppercase tracking-[0.28em] text-royal-gold mb-2">
+          Counting Down To Forever
+        </p>
+        <h2 class="font-playfair italic text-2xl sm:text-3xl text-royal-cream mb-8">
+          Two souls, one sacred journey begins in...
+        </h2>
+
+        <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-xl mx-auto">
+          <div class="p-3 sm:p-5 rounded-2xl bg-gradient-to-b from-royal-crimson/60 to-royal-maroon/80 royal-card-border">
+            <span id="cd-days" class="block font-cinzel text-2xl sm:text-4xl font-bold text-royal-goldLight">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-widest text-royal-cream/75 mt-1 block">Days</span>
+          </div>
+          <div class="p-3 sm:p-5 rounded-2xl bg-gradient-to-b from-royal-crimson/60 to-royal-maroon/80 royal-card-border">
+            <span id="cd-hours" class="block font-cinzel text-2xl sm:text-4xl font-bold text-royal-goldLight">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-widest text-royal-cream/75 mt-1 block">Hours</span>
+          </div>
+          <div class="p-3 sm:p-5 rounded-2xl bg-gradient-to-b from-royal-crimson/60 to-royal-maroon/80 royal-card-border">
+            <span id="cd-minutes" class="block font-cinzel text-2xl sm:text-4xl font-bold text-royal-goldLight">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-widest text-royal-cream/75 mt-1 block">Mins</span>
+          </div>
+          <div class="p-3 sm:p-5 rounded-2xl bg-gradient-to-b from-royal-crimson/60 to-royal-maroon/80 royal-card-border">
+            <span id="cd-seconds" class="block font-cinzel text-2xl sm:text-4xl font-bold text-royal-goldLight">00</span>
+            <span class="text-[10px] sm:text-xs uppercase tracking-widest text-royal-cream/75 mt-1 block">Secs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- WEDDING ITINERARY / EVENTS SECTION                                    -->
+    <!-- ===================================================================== -->
+    <section id="events" class="py-16 sm:py-20 px-4 bg-gradient-to-b from-royal-deep via-royal-maroon/40 to-royal-deep border-t border-royal-gold/20">
+      <div class="max-w-5xl mx-auto reveal">
+        <div class="text-center mb-12">
+          <p class="text-xs uppercase tracking-[0.28em] text-royal-gold mb-2">
+            Royal Celebrations
+          </p>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-bold gold-gradient-text">
+            Wedding Itinerary
+          </h2>
+          <p class="text-xs sm:text-sm text-royal-cream/75 mt-2">
+            We look forward to celebrating each sacred milestone with you
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Event 1 -->
+          <div class="p-6 sm:p-7 rounded-3xl bg-gradient-to-b from-royal-crimson/70 to-royal-maroon/85 royal-card-border flex flex-col justify-between">
+            <div>
+              <span data-field="event1_date" class="inline-block px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-widest bg-royal-gold/20 text-royal-goldLight border border-royal-gold/40">
+                23 January 2027
+              </span>
+              <h3 data-field="event1_title" class="font-cinzel text-xl font-bold text-royal-goldLight mt-4">
+                Mehendi &amp; Ratjaga Milad
+              </h3>
+              <p data-field="event1_time_place" class="text-xs text-royal-gold mt-1 font-medium">
+                05:30 PM Onwards • Lakeside Lawns
+              </p>
+              <p data-field="event1_description" class="text-xs sm:text-sm text-royal-cream/80 mt-3 leading-relaxed">
+                An evening of henna artistry, soulful folk melodies, family dance performances, and festive culinary delights under the stars.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-royal-gold/20 flex items-center justify-between text-xs">
+              <span class="text-royal-cream/70">Dress Code:</span>
+              <span data-field="event1_dress_code" class="text-royal-goldLight font-medium">Festive Emerald &amp; Gold</span>
+            </div>
+          </div>
+
+          <!-- Event 2 -->
+          <div class="p-6 sm:p-7 rounded-3xl bg-gradient-to-b from-royal-crimson/85 to-royal-maroon/95 royal-card-border flex flex-col justify-between relative">
+            <span data-field="event2_badge" class="absolute -top-3 right-6 px-3 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-royal-gold text-royal-deep shadow">
+              Main Ceremony
+            </span>
+            <div>
+              <span data-field="event2_date" class="inline-block px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-widest bg-royal-gold/20 text-royal-goldLight border border-royal-gold/40">
+                23 January 2027
+              </span>
+              <h3 data-field="event2_title" class="font-cinzel text-xl font-bold text-royal-goldLight mt-4">
+                Baraat &amp; Nikaah
+              </h3>
+              <p data-field="event2_time_place" class="text-xs text-royal-gold mt-1 font-medium">
+                10:30 AM • Nikaah
+              </p>
+              <p data-field="event2_description" class="text-xs sm:text-sm text-royal-cream/80 mt-3 leading-relaxed">
+                Join the grand royal Baraat procession followed by traditional Nikaah ceremony and wedding feast.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-royal-gold/20 flex items-center justify-between text-xs">
+              <span class="text-royal-cream/70">Dress Code:</span>
+              <span data-field="event2_dress_code" class="text-royal-goldLight font-medium">Royal Ethnic / Pastels</span>
+            </div>
+          </div>
+
+          <!-- Event 3 -->
+          <div class="p-6 sm:p-7 rounded-3xl bg-gradient-to-b from-royal-crimson/70 to-royal-maroon/85 royal-card-border flex flex-col justify-between">
+            <div>
+              <span data-field="event3_date" class="inline-block px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-widest bg-royal-gold/20 text-royal-goldLight border border-royal-gold/40">
+                23 January 2027
+              </span>
+              <h3 data-field="event3_title" class="font-cinzel text-xl font-bold text-royal-goldLight mt-4">
+                Grand Royal Reception
+              </h3>
+              <p data-field="event3_time_place" class="text-xs text-royal-gold mt-1 font-medium">
+                08:00 PM Onwards • Imperial Ballroom
+              </p>
+              <p data-field="event3_description" class="text-xs sm:text-sm text-royal-cream/80 mt-3 leading-relaxed">
+                Raise a toast to the newlyweds at an opulent candlelit reception gala with live orchestral music and gourmet dining.
+              </p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-royal-gold/20 flex items-center justify-between text-xs">
+              <span class="text-royal-cream/70">Dress Code:</span>
+              <span data-field="event3_dress_code" class="text-royal-goldLight font-medium">Black Tie &amp; Royal Sarees</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VENUE & GOOGLE MAPS SECTION                                           -->
+    <!-- ===================================================================== -->
+    <section id="venue" class="py-16 sm:py-20 px-4 bg-royal-deep border-t border-royal-gold/20">
+      <div class="max-w-5xl mx-auto reveal">
+        <div class="text-center mb-10">
+          <p class="text-xs uppercase tracking-[0.28em] text-royal-gold mb-2">
+            Destination &amp; Directions
+          </p>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-bold gold-gradient-text">
+            The Royal Venue
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-royal-crimson/75 to-royal-maroon/90 royal-card-border flex flex-col justify-between">
+            <div>
+              <span data-field="venue_city_state" class="inline-block px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-widest bg-royal-gold/20 text-royal-goldLight border border-royal-gold/40">
+                Naya Raipur, Chhattisgarh
+              </span>
+              <h3 data-field="venue_name" class="font-cinzel text-2xl font-bold text-royal-goldLight mt-4">
+                Mayfair Lake Resort
+              </h3>
+              <p id="venue-full-address-text" data-field="venue_full_address" class="text-xs sm:text-sm text-royal-cream/85 mt-3 leading-relaxed">
+                Lake Side, Sector 24, Jhanjh, Atal Nagar-Nava Raipur, Chhattisgarh 492015
+              </p>
+              <p data-field="venue_notes" class="text-xs text-royal-goldLight/80 mt-3 whitespace-pre-line">
+• 15 mins from Swami Vivekananda Airport, Raipur
+• Valet parking &amp; hospitality desk available at main gate
+              </p>
+            </div>
+
+            <div class="mt-6 space-y-2.5">
+              <a
+                id="venue-maps-link"
+                href="https://maps.google.com/?q=Mayfair+Lake+Resort+Naya+Raipur"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-cinzel text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-royal-gold via-royal-goldLight to-royal-gold text-royal-deep shadow-lg hover:brightness-110 transition"
+              >
+                <span>📍 Open in Google Maps</span>
+              </a>
+              <button
+                onclick="copyVenueAddress()"
+                class="w-full px-5 py-2.5 rounded-full text-xs font-medium border border-royal-gold/50 text-royal-goldLight hover:bg-royal-gold/15 transition cursor-pointer"
+              >
+                Copy Full Address
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 rounded-3xl overflow-hidden royal-card-border min-h-[280px] sm:min-h-[340px] bg-royal-maroon">
+            <iframe
+              id="venue-maps-iframe"
+              title="Venue Location Map"
+              src="https://www.google.com/maps?q=Mayfair+Lake+Resort+Naya+Raipur&output=embed"
+              class="w-full h-full min-h-[280px] sm:min-h-[340px] border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER & GK CREATIONS AGENCY SHOWCASE                                 -->
+  <!-- ===================================================================== -->
+  <footer class="bg-royal-deep border-t border-royal-gold/30 pt-12 pb-24 px-4 text-center">
+    <div class="max-w-2xl mx-auto space-y-4">
+      <p data-field="footer_family_signoff" class="font-script text-3xl sm:text-4xl text-royal-goldLight">
+        With Love, Ali &amp; Rizvi Families
+      </p>
+      <p data-field="footer_helpline" class="text-xs text-royal-cream/70">
+        For hospitality assistance: +91 78690 03383
+      </p>
+
+      <div class="pt-6 mt-6 border-t border-royal-gold/20">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-royal-gold">
+          Crafted by GK Creations • Raipur
+        </p>
+        <p class="text-xs text-royal-cream/75 mt-1">
+          Want a bespoke interactive wedding invite or AI video invitation for your celebration?
+        </p>
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-2.5">
+          <button
+            onclick="toggleCustomizerDrawer()"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-medium bg-royal-deep border border-royal-gold/50 text-royal-goldLight hover:bg-royal-gold/15 transition cursor-pointer"
+          >
+            <span>Customize Photos &amp; CSV Text</span>
+          </button>
+          <a
+            href="https://wa.me/9178690003383?text=Hi%20GK%20Creations!%20I%20saw%20your%20interactive%20wedding%20invitation%20demo%20and%20want%20to%20enquire."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold bg-royal-crimson border border-royal-gold/60 text-royal-goldLight hover:bg-royal-gold hover:text-royal-deep transition"
+          >
+            <span>Chat with GK Creations on WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Collapsible Agency Demo Customizer Drawer -->
+        <div id="agency-customizer-drawer" class="hidden mt-5 text-left bg-royal-crimson/35 border border-royal-gold/30 rounded-2xl p-4 shadow-xl">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="font-cinzel text-sm font-bold text-royal-goldLight">
+                GK Creations — Live Client Demo Customizer
+              </h3>
+              <p class="text-[11px] text-royal-cream/70">
+                Edit details.js / details.csv or import your CSV file here to update every field instantly.
+              </p>
+            </div>
+            <button
+              onclick="toggleCustomizerDrawer()"
+              class="px-2.5 py-1 rounded-lg text-xs text-royal-goldLight border border-royal-gold/30 hover:bg-royal-gold/10 cursor-pointer"
+            >
+              Hide ✕
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div class="p-3 rounded-2xl bg-royal-deep/70 border border-royal-gold/25 space-y-2">
+              <label class="block font-semibold text-royal-goldLight">1. Couple Names</label>
+              <div class="flex gap-1.5">
+                <input
+                  type="text"
+                  id="demo-groom-input"
+                  value="Amjad"
+                  oninput="updateDemoNames()"
+                  placeholder="Groom"
+                  class="w-1/2 px-2.5 py-1.5 rounded-lg bg-royal-deep border border-royal-gold/35 text-royal-cream focus:outline-none focus:border-royal-gold"
+                />
+                <input
+                  type="text"
+                  id="demo-bride-input"
+                  value="Gousia"
+                  oninput="updateDemoNames()"
+                  placeholder="Bride"
+                  class="w-1/2 px-2.5 py-1.5 rounded-lg bg-royal-deep border border-royal-gold/35 text-royal-cream focus:outline-none focus:border-royal-gold"
+                />
+              </div>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-royal-deep/70 border border-royal-gold/25 space-y-2">
+              <label class="block font-semibold text-royal-goldLight">2. Main Couple Photo</label>
+              <label class="flex items-center justify-center gap-1.5 w-full px-3 py-1.5 rounded-lg bg-royal-gold/20 border border-dashed border-royal-gold/60 text-royal-goldLight hover:bg-royal-gold/30 transition cursor-pointer">
+                <span>Upload Couple Photo</span>
+                <input type="file" accept="image/*" onchange="handleMainPhotoUpload(event)" class="hidden" />
+              </label>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-royal-deep/70 border border-royal-gold/25 space-y-2">
+              <label class="block font-semibold text-royal-goldLight">3. Gallery Moments (Up to 3)</label>
+              <label class="flex items-center justify-center gap-1.5 w-full px-3 py-1.5 rounded-lg bg-royal-gold/20 border border-dashed border-royal-gold/60 text-royal-goldLight hover:bg-royal-gold/30 transition cursor-pointer">
+                <span>Upload 1–3 Gallery Photos</span>
+                <input type="file" accept="image/*" multiple onchange="handleGalleryPhotosUpload(event)" class="hidden" />
+              </label>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-royal-deep/70 border border-royal-gold/25 space-y-2">
+              <label class="block font-semibold text-royal-goldLight">4. Import details.csv</label>
+              <label class="flex items-center justify-center gap-1.5 w-full px-3 py-1.5 rounded-lg bg-royal-gold text-royal-deep font-semibold hover:brightness-110 transition cursor-pointer">
+                <span>📄 Import CSV Text File</span>
+                <input type="file" accept=".csv,text/csv" onchange="handleCsvFileUpload(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- PHOTO LIGHTBOX MODAL                                                  -->
+  <!-- ===================================================================== -->
+  <div
+    id="photo-lightbox"
+    onclick="closeLightbox()"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div onclick="event.stopPropagation()" class="relative max-w-lg w-full rounded-3xl p-3 bg-royal-deep royal-card-border text-center">
+      <button
+        onclick="closeLightbox()"
+        aria-label="Close Image Preview"
+        class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-royal-gold text-royal-deep font-bold shadow-lg hover:scale-105 transition cursor-pointer"
+      >
+        ✕
+      </button>
+      <img
+        id="lightbox-img"
+        src=""
+        alt="Enlarged Wedding Moment"
+        class="w-full max-h-[75vh] object-contain rounded-2xl mx-auto"
+      />
+      <p id="lightbox-caption" class="font-cinzel text-sm text-royal-goldLight mt-3 mb-1"></p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE RSVP MODAL                                                -->
+  <!-- ===================================================================== -->
+  <div
+    id="rsvp-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="rsvp-modal-title"
+  >
+    <div class="relative w-full max-w-md rounded-3xl bg-gradient-to-b from-royal-crimson to-royal-deep p-6 sm:p-8 royal-card-border shadow-2xl max-h-[92vh] overflow-y-auto">
+      <button
+        onclick="closeRsvpModal()"
+        aria-label="Close RSVP Modal"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-royal-deep/70 border border-royal-gold/40 text-royal-goldLight flex items-center justify-center hover:bg-royal-gold hover:text-royal-deep transition cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <div id="rsvp-form-container">
+        <div class="text-center mb-6">
+          <p class="text-[11px] uppercase tracking-[0.25em] text-royal-gold">
+            <span data-field="groom_short_name">Amjad</span> &amp; <span data-field="bride_short_name">Gousia</span>
+          </p>
+          <h3 id="rsvp-modal-title" class="font-cinzel text-2xl font-bold text-royal-goldLight mt-1">
+            Royal RSVP
+          </h3>
+          <p class="text-xs text-royal-cream/75 mt-1">
+            Please let us know if you will grace us with your presence.
+          </p>
+        </div>
+
+        <form id="rsvp-form" onsubmit="handleRsvpSubmit(event)" class="space-y-4">
+          <div>
+            <label for="guest-name" class="block text-xs font-medium text-royal-goldLight mb-1">
+              Your Full Name / Family Name *
+            </label>
+            <input
+              type="text"
+              id="guest-name"
+              required
+              placeholder="e.g. Mr. & Mrs. Khan"
+              class="w-full px-4 py-2.5 rounded-xl bg-royal-deep/80 border border-royal-gold/40 text-sm text-royal-cream placeholder-royal-cream/40 focus:outline-none focus:border-royal-gold"
+            />
+          </div>
+
+          <div>
+            <span class="block text-xs font-medium text-royal-goldLight mb-1.5">
+              Will you be attending? *
+            </span>
+            <div class="grid grid-cols-2 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="attending" value="Joyfully Accepts" checked class="peer sr-only" />
+                <div class="p-2.5 rounded-xl text-center text-xs font-medium border border-royal-gold/30 bg-royal-deep/60 text-royal-cream/80 peer-checked:bg-royal-gold peer-checked:text-royal-deep peer-checked:font-semibold transition">
+                  ✨ Joyfully Accepts
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="attending" value="Regretfully Declines" class="peer sr-only" />
+                <div class="p-2.5 rounded-xl text-center text-xs font-medium border border-royal-gold/30 bg-royal-deep/60 text-royal-cream/80 peer-checked:bg-royal-gold peer-checked:text-royal-deep peer-checked:font-semibold transition">
+                  💌 Regretfully Declines
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label for="guest-count" class="block text-xs font-medium text-royal-goldLight mb-1">
+              Number of Guests
+            </label>
+            <select
+              id="guest-count"
+              class="w-full px-4 py-2.5 rounded-xl bg-royal-deep/80 border border-royal-gold/40 text-sm text-royal-cream focus:outline-none focus:border-royal-gold"
+            >
+              <option value="1 Guest">1 Guest</option>
+              <option value="2 Guests" selected>2 Guests</option>
+              <option value="3 Guests">3 Guests</option>
+              <option value="4 Guests">4 Guests</option>
+              <option value="5+ Family Members">5+ Family Members</option>
+            </select>
+          </div>
+
+          <div>
+            <span class="block text-xs font-medium text-royal-goldLight mb-1.5">
+              Events Attending
+            </span>
+            <div class="space-y-2 text-xs text-royal-cream/90 bg-royal-deep/50 p-3 rounded-xl border border-royal-gold/25">
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" id="rsvp-ev1-cb" name="events" value="Mehendi & Ratjaga Milad (23 Jan)" checked class="accent-amber-400 w-4 h-4 rounded" />
+                <span id="rsvp-ev1-label">Mehendi &amp; Ratjaga Milad (23 Jan)</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" id="rsvp-ev2-cb" name="events" value="Baraat & Nikaah (23 Jan)" checked class="accent-amber-400 w-4 h-4 rounded" />
+                <span id="rsvp-ev2-label">Baraat &amp; Nikaah (23 Jan)</span>
+              </label>
+              <label class="flex items-center gap-2.5 cursor-pointer">
+                <input type="checkbox" id="rsvp-ev3-cb" name="events" value="Grand Royal Reception (23 Jan)" checked class="accent-amber-400 w-4 h-4 rounded" />
+                <span id="rsvp-ev3-label">Grand Royal Reception (23 Jan)</span>
+              </label>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full mt-2 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full font-cinzel text-xs sm:text-sm font-bold uppercase tracking-wider bg-gradient-to-r from-royal-gold via-royal-goldLight to-royal-gold text-royal-deep shadow-lg hover:brightness-110 transition cursor-pointer"
+          >
+            <span>Send RSVP via WhatsApp</span>
+          </button>
+        </form>
+      </div>
+
+      <div id="rsvp-confirmation-container" class="hidden text-center py-4 space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 border border-emerald-400 flex items-center justify-center text-emerald-300 text-2xl">
+          ✓
+        </div>
+        <h3 class="font-cinzel text-2xl font-bold text-royal-goldLight">
+          Shukriya! RSVP Recorded
+        </h3>
+        <p id="rsvp-summary-text" class="text-xs sm:text-sm text-royal-cream/85 leading-relaxed bg-royal-deep/60 p-4 rounded-2xl border border-royal-gold/30"></p>
+        <p class="text-[11px] text-royal-goldLight/80">
+          WhatsApp has been opened with your formatted RSVP message.
+        </p>
+        <div class="pt-2 flex flex-col gap-2.5">
+          <a
+            id="reopen-whatsapp-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3 rounded-full text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition"
+          >
+            Open WhatsApp Message Again
+          </a>
+          <button
+            onclick="resetRsvpModal()"
+            class="w-full py-2.5 rounded-full text-xs text-royal-goldLight border border-royal-gold/30 hover:bg-royal-gold/10 transition cursor-pointer"
+          >
+            Submit Another Response
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div
+    id="toast-banner"
+    class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-royal-gold text-royal-deep text-xs font-semibold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300"
+  >
+    Address copied to clipboard!
+  </div>
+
+  <!-- External Local Data File (Works automatically even when opened via double-click file://) -->
+  <script src="details.js"></script>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: CSV/JS DATA LOADER, CURTAIN REVEAL, AUDIO & RSVP          -->
+  <!-- ===================================================================== -->
+  <script>
+    // 0. CSV & LOCAL JS DATA LOADER
+    let weddingTargetDate = new Date('January 23, 2027 10:30:00').getTime();
+    let rsvpWhatsappNumber = '9178690003383';
+
+    function parseCsvRows(csvText) {
+      const lines = csvText.replace(/\r/g, '').split('\n');
+      const result = {};
+      for (let i = 1; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+        const commaIdx = line.indexOf(',');
+        if (commaIdx === -1) continue;
+        const key = line.slice(0, commaIdx).trim();
+        let val = line.slice(commaIdx + 1).trim();
+        if (val.startsWith('"') && val.endsWith('"')) {
+          val = val.slice(1, -1).replace(/""/g, '"');
+        }
+        val = val.replace(/\\n/g, '\n');
+        result[key] = val;
+      }
+      return result;
+    }
+
+    function applyCsvDataToCard(data) {
+      if (!data) return;
+
+      document.querySelectorAll('[data-field]').forEach((el) => {
+        const key = el.getAttribute('data-field');
+        if (data[key] !== undefined && data[key] !== '') {
+          el.textContent = data[key];
+        }
+      });
+
+      const groomShort = data.groom_short_name || document.getElementById('hero-groom-name').textContent.trim();
+      const brideShort = data.bride_short_name || document.getElementById('hero-bride-name').textContent.trim();
+      document.getElementById('portrait-caption-names').textContent = `${groomShort} & ${brideShort}`;
+      document.getElementById('demo-groom-input').value = groomShort;
+      document.getElementById('demo-bride-input').value = brideShort;
+
+      if (data.countdown_datetime) {
+        const parsedTime = new Date(data.countdown_datetime).getTime();
+        if (!isNaN(parsedTime)) {
+          weddingTargetDate = parsedTime;
+          updateCountdown();
+        }
+      }
+
+      if (data.google_maps_query) {
+        const encodedQuery = encodeURIComponent(data.google_maps_query);
+        const mapsLink = document.getElementById('venue-maps-link');
+        const mapsIframe = document.getElementById('venue-maps-iframe');
+        if (mapsLink) mapsLink.href = `https://maps.google.com/?q=${encodedQuery}`;
+        if (mapsIframe) mapsIframe.src = `https://www.google.com/maps?q=${encodedQuery}&output=embed`;
+      }
+
+      if (data.rsvp_whatsapp_number) {
+        rsvpWhatsappNumber = data.rsvp_whatsapp_number.replace(/[^0-9]/g, '');
+      }
+
+      // Apply custom photo filenames from details.js if provided
+      if (data.main_couple_photo) {
+        document.getElementById('main-couple-img').src = data.main_couple_photo;
+      }
+      if (data.gallery_photo_1) {
+        document.getElementById('gallery-img-0').src = data.gallery_photo_1;
+      }
+      if (data.gallery_photo_2) {
+        document.getElementById('gallery-img-1').src = data.gallery_photo_2;
+      }
+      if (data.gallery_photo_3) {
+        document.getElementById('gallery-img-2').src = data.gallery_photo_3;
+      }
+
+      if (data.event1_title) {
+        const label1 = `${data.event1_title} (${data.event1_date || ''})`.trim();
+        document.getElementById('rsvp-ev1-cb').value = label1;
+        document.getElementById('rsvp-ev1-label').textContent = label1;
+      }
+      if (data.event2_title) {
+        const label2 = `${data.event2_title} (${data.event2_date || ''})`.trim();
+        document.getElementById('rsvp-ev2-cb').value = label2;
+        document.getElementById('rsvp-ev2-label').textContent = label2;
+      }
+      if (data.event3_title) {
+        const label3 = `${data.event3_title} (${data.event3_date || ''})`.trim();
+        document.getElementById('rsvp-ev3-cb').value = label3;
+        document.getElementById('rsvp-ev3-label').textContent = label3;
+      }
+
+      if (groomShort && brideShort) {
+        document.title = `${groomShort} & ${brideShort} — Royal Wedding Invitation`;
+      }
+    }
+
+    // Priority 1: Automatically load from 'details.js' if present in the same local folder
+    if (typeof INVITATION_DETAILS !== 'undefined') {
+      applyCsvDataToCard(INVITATION_DETAILS);
+    }
+
+    // Priority 2: Automatically fetch 'details.csv' when hosted on a server
+    fetch('details.csv', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.text() : null))
+      .then((csvText) => {
+        if (csvText) {
+          applyCsvDataToCard(parseCsvRows(csvText));
+        }
+      })
+      .catch(() => {});
+
+    // Priority 3: Allow manual CSV import if needed
+    function handleCsvFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const parsed = parseCsvRows(e.target.result);
+        applyCsvDataToCard(parsed);
+        showToast(`Loaded all details from "${file.name}"!`);
+      };
+      reader.readAsText(file);
+    }
+
+    // 1. FALLING FLORAL PETALS GENERATOR
+    function spawnFallingPetals() {
+      const container = document.getElementById('falling-petals-container');
+      if (!container) return;
+      const petalColors = ['#F48FB1', '#F8BBD0', '#FCE8D5', '#E5A93C', '#F06292'];
+
+      for (let i = 0; i < 16; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'floral-petal';
+        const leftPct = Math.random() * 100;
+        const durationSec = 10 + Math.random() * 10;
+        const delaySec = Math.random() * -15;
+        const sizePx = 12 + Math.random() * 10;
+        const color = petalColors[i % petalColors.length];
+
+        petal.style.left = `${leftPct}vw`;
+        petal.style.animationDuration = `${durationSec}s`;
+        petal.style.animationDelay = `${delaySec}s`;
+        petal.innerHTML = `<svg width="${sizePx}" height="${sizePx}" viewBox="0 0 24 24" fill="${color}" opacity="0.72"><path d="M12 2C8 7 4 11 4 15a8 8 0 0016 0c0-4-4-8-8-13z"/></svg>`;
+        container.appendChild(petal);
+      }
+    }
+    spawnFallingPetals();
+
+    // 2. AGENCY DEMO CUSTOMIZER DRAWER & LIVE PHOTO/NAME UPDATER
+    function toggleCustomizerDrawer() {
+      const drawer = document.getElementById('agency-customizer-drawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    function updateDemoNames() {
+      const groom = document.getElementById('demo-groom-input').value.trim() || 'Amjad';
+      const bride = document.getElementById('demo-bride-input').value.trim() || 'Gousia';
+
+      document.getElementById('hero-groom-name').textContent = groom;
+      document.getElementById('hero-bride-name').textContent = bride;
+      document.getElementById('portrait-caption-names').textContent = `${groom} & ${bride}`;
+      document.getElementById('card-groom-name').textContent = `${groom} Ali`;
+      document.getElementById('card-bride-name').textContent = `${bride} Kehkasha`;
+    }
+
+    function handleMainPhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const imageUrl = URL.createObjectURL(file);
+      document.getElementById('main-couple-img').src = imageUrl;
+      showToast('Main couple portrait updated!');
+    }
+
+    function handleGalleryPhotosUpload(event) {
+      const files = Array.from(event.target.files || []).slice(0, 3);
+      if (files.length === 0) return;
+      files.forEach((file, idx) => {
+        const imgEl = document.getElementById(`gallery-img-${idx}`);
+        if (imgEl) {
+          imgEl.src = URL.createObjectURL(file);
+        }
+      });
+      showToast(`${files.length} gallery photo(s) updated!`);
+    }
+
+    const galleryCaptions = [
+      'Garden Walk — Golden Sunlight & Smiles',
+      'Blooming Love — Surrounded by Nature',
+      'Floral Blessings — Together Forever'
+    ];
+
+    function openLightbox(index) {
+      const sourceImg = document.getElementById(`gallery-img-${index}`);
+      if (!sourceImg) return;
+      document.getElementById('lightbox-img').src = sourceImg.src;
+      document.getElementById('lightbox-caption').textContent = galleryCaptions[index] || 'Royal Wedding Moment';
+      const lb = document.getElementById('photo-lightbox');
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('photo-lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+
+    // 3. LIVE WEDDING COUNTDOWN TIMER
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = weddingTargetDate - now;
+
+      if (distance <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-minutes').textContent = '00';
+        document.getElementById('cd-seconds').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 4. SCROLL REVEAL ANIMATIONS
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach((el) => revealObserver.observe(el));
+
+    // 5. RSVP MODAL & WHATSAPP MESSAGE FORMATTER
+    const rsvpModal = document.getElementById('rsvp-modal');
+    const rsvpFormContainer = document.getElementById('rsvp-form-container');
+    const rsvpConfirmationContainer = document.getElementById('rsvp-confirmation-container');
+
+    function openRsvpModal() {
+      rsvpModal.classList.remove('hidden');
+      rsvpModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeRsvpModal() {
+      rsvpModal.classList.add('hidden');
+      rsvpModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function resetRsvpModal() {
+      document.getElementById('rsvp-form').reset();
+      rsvpConfirmationContainer.classList.add('hidden');
+      rsvpFormContainer.classList.remove('hidden');
+    }
+
+    function handleRsvpSubmit(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('guest-name').value.trim();
+      const attending = document.querySelector('input[name="attending"]:checked').value;
+      const guestCount = document.getElementById('guest-count').value;
+
+      const selectedEvents = Array.from(document.querySelectorAll('input[name="events"]:checked'))
+        .map((cb) => cb.value);
+
+      const eventsText = attending === 'Regretfully Declines'
+        ? 'Sending warm wishes from afar'
+        : (selectedEvents.length > 0 ? selectedEvents.join(', ') : 'All Wedding Events');
+
+      const currentGroom = document.getElementById('hero-groom-name').textContent.trim();
+      const currentBride = document.getElementById('hero-bride-name').textContent.trim();
+
+      const whatsappMessage =
+        `*Royal Wedding RSVP — ${currentGroom} & ${currentBride}*\n` +
+        `_(GK Creations Interactive Web Invite)_\n\n` +
+        `*Guest Name:* ${name}\n` +
+        `*Status:* ${attending}\n` +
+        `*Party Size:* ${attending === 'Regretfully Declines' ? '0' : guestCount}\n` +
+        `*Events:* ${eventsText}\n\n` +
+        `Warm regards & blessings!`;
+
+      const encodedMsg = encodeURIComponent(whatsappMessage);
+      const whatsappUrl = `https://wa.me/${rsvpWhatsappNumber}?text=${encodedMsg}`;
+
+      document.getElementById('rsvp-summary-text').innerHTML =
+        `<strong>${name}</strong> — <span class="text-royal-goldLight">${attending}</span><br/>` +
+        `<span class="text-xs text-royal-cream/75">Guests: ${attending === 'Regretfully Declines' ? '0' : guestCount} • ${eventsText}</span>`;
+
+      document.getElementById('reopen-whatsapp-link').href = whatsappUrl;
+
+      rsvpFormContainer.classList.add('hidden');
+      rsvpConfirmationContainer.classList.remove('hidden');
+
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    rsvpModal.addEventListener('click', (e) => {
+      if (e.target === rsvpModal) closeRsvpModal();
+    });
+
+    function copyVenueAddress() {
+      const address = document.getElementById('venue-full-address-text').textContent.trim();
+      const tempInput = document.createElement('textarea');
+      tempInput.value = address;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Venue address copied to clipboard!');
+      } catch (err) {
+        showToast(address);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast-banner');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 6. BACKGROUND WEDDING AUDIO (MP3 + GUARANTEED WARM SITAR/PIANO FALLBACK)
+    // =========================================================================
+    const bgAudioEl = document.getElementById('bg-wedding-audio');
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let synthTimer = null;
+    let stepIndex = 0;
+
+    const NOTES = {
+      C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.00, A3: 220.00, Bb3: 233.08, B3: 246.94,
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, Bb4: 466.16, B4: 493.88,
+      C5: 523.25, D5: 587.33, E5: 659.25
+    };
+
+    const MELODY_SEQ = [
+      'A4', 'C5', 'D5', 'E5', null, 'D5', 'C5', 'D5',
+      'C5', 'A4', 'G4', 'A4', 'C5', null, null, null,
+      'F4', 'A4', 'C5', 'D5', 'C5', 'A4', 'G4', 'A4',
+      'G4', 'F4', 'E4', 'F4', 'G4', null, null, null
+    ];
+
+    const CHORD_SEQ = [
+      ['F3', 'A3', 'C4'], null, null, null, ['C3', 'G3', 'E4'], null, null, null,
+      ['D3', 'A3', 'F4'], null, null, null, ['Bb3', 'D4', 'F4'], null, null, null,
+      ['F3', 'A3', 'C4'], null, null, null, ['C3', 'G3', 'E4'], null, null, null,
+      ['Bb3', 'D4', 'F4'], null, null, null, ['C3', 'G3', 'C4'], null, null, null
+    ];
+
+    function setMusicUiState(playing) {
+      isMusicPlaying = playing;
+      const label = document.getElementById('music-toggle-label');
+      const wave = document.getElementById('music-icon-wave');
+      if (playing) {
+        label.textContent = 'Music On';
+        wave.classList.add('eq-playing');
+      } else {
+        label.textContent = 'Music Off';
+        wave.classList.remove('eq-playing');
+      }
+    }
+
+    function playWarmNote(freq, durationSec, isChord) {
+      if (!audioCtx || !freq) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gain = audioCtx.createGain();
+
+      osc.type = isChord ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(isChord ? 600 : 1200, now);
+
+      gain.gain.setValueAtTime(0.0005, now);
+      gain.gain.linearRampToValueAtTime(isChord ? 0.035 : 0.11, now + 0.06);
+      gain.gain.exponentialRampToValueAtTime(0.0005, now + durationSec + 0.7);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + durationSec + 0.8);
+    }
+
+    function startWarmFallbackSynth() {
+      stopWarmFallbackSynth();
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      setMusicUiState(true);
+      const tick = () => {
+        if (!isMusicPlaying) return;
+        const note = MELODY_SEQ[stepIndex % MELODY_SEQ.length];
+        if (note && NOTES[note]) {
+          playWarmNote(NOTES[note], 0.85, false);
+        }
+        const chord = CHORD_SEQ[stepIndex % CHORD_SEQ.length];
+        if (chord) {
+          chord.forEach((n) => playWarmNote(NOTES[n], 2.1, true));
+        }
+        stepIndex++;
+      };
+      tick();
+      synthTimer = setInterval(tick, 500);
+    }
+
+    function stopWarmFallbackSynth() {
+      if (synthTimer) {
+        clearInterval(synthTimer);
+        synthTimer = null;
+      }
+    }
+
+    function playBackgroundMusic() {
+      stopWarmFallbackSynth();
+      bgAudioEl.volume = 0.85;
+      const playPromise = bgAudioEl.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          setMusicUiState(true);
+        }).catch(() => {
+          startWarmFallbackSynth();
+        });
+      } else {
+        startWarmFallbackSynth();
+      }
+    }
+
+    function pauseBackgroundMusic() {
+      stopWarmFallbackSynth();
+      if (!bgAudioEl.paused) {
+        bgAudioEl.pause();
+      }
+      setMusicUiState(false);
+    }
+
+    function toggleBackgroundMusic() {
+      if (isMusicPlaying) {
+        pauseBackgroundMusic();
+      } else {
+        playBackgroundMusic();
+      }
+    }
+
+    function handleLocalSongUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      bgAudioEl.src = URL.createObjectURL(file);
+      playBackgroundMusic();
+      showToast(`Playing "${file.name}"`);
+    }
+
+    function enterInvitation(withMusic) {
+      const envelope = document.getElementById('welcome-envelope');
+      const curtainWrapper = document.getElementById('curtain-wrapper');
+
+      envelope.classList.add('opacity-0', 'pointer-events-none');
+      curtainWrapper.classList.add('curtains-open');
+      curtainWrapper.classList.remove('pointer-events-auto');
+      curtainWrapper.classList.add('pointer-events-none');
+
+      setTimeout(() => {
+        curtainWrapper.style.display = 'none';
+      }, 1500);
+
+      if (withMusic) {
+        playBackgroundMusic();
+      } else {
+        setMusicUiState(false);
+      }
+    }
+  </script>
+</body>
+</html>
